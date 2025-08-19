@@ -6,6 +6,7 @@
  Object Mode
  -------------------------------
 ```python
+bpy.context.object.mode #Get Current Object Mode
 bpy.ops.object.mode_set(mode='EDIT') #Switch object mode (OBJECT, EDIT, POSE, etc.)
 bpy.ops.object.select_all(action='SELECT') #Select all objects
 bpy.ops.object.select_all(action='DESELECT') #Deselect all objects
