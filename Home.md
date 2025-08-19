@@ -16,3 +16,4 @@ It's designed for fast lookup, especially when scripting in Blender or creating 
 6. [Text / UI](TextUI.md)
 7. [Utility / Addon-Specific](Addon.md)
 8. [Warnings & Reports](Warnings.md)
+9. [Menus](Menus.md)
