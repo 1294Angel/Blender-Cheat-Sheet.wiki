@@ -37,26 +37,3 @@ Panel.bl_space_type                        # UI space (VIEW_3D, PROPERTIES, etc.
 Panel.bl_region_type                       # Region type (WINDOW, UI)
 Panel.bl_context                           # Context for panels (object, mesh, scene)
 ```
- -------------------------------
- Layout elements
- -------------------------------
-```python
-layout.label(text="Label Text")           # Add a label
-layout.prop(obj, "location")             # Add property editor
-layout.prop(obj, "scale", slider=True)   # Property with slider
-layout.operator("object.delete")         # Add button to call an operator
-layout.menu("OBJECT_MT_mesh_add")        # Add menu
-layout.separator()                        # Add a separator line
-layout.row()                              # Create horizontal row
-layout.column()                           # Create vertical column
-layout.box()                              # Create boxed section
-```
- -------------------------------
- UILayout options
- -------------------------------
-```python
-row = layout.row()
-row.alignment = 'EXPAND'                  # Options: 'LEFT', 'CENTER', 'RIGHT', 'EXPAND'
-row.enabled = False                        # Enable/disable row
-row.active = True                          # Alternate enabling control
-```
