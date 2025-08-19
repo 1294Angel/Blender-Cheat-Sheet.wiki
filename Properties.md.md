@@ -1,15 +1,33 @@
 # Properties<br>
 
-# String Property<br>
-<code>my_string: bpy.props.StringProperty(</code><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My String",</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Display name</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>description="A string property example",</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Tooltip</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>default="Default Text",</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Default value</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>maxlen=1024,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Maximum string length</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Callback when value changes</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>get=None, set=None,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Optional get/set callbacks</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>options={'ANIMATABLE'}</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Property options</i><br>
-<code>)</code><br><br>
+<pre>
+<code>
+my_string: bpy.props.StringProperty(
+    name="My String",                 <!-- Display name in UI -->
+    description="A string property example",  <!-- Tooltip -->
+    default="Default Text",           <!-- Default value -->
+    maxlen=1024,                      <!-- Maximum string length -->
+    options={
+        'HIDDEN',                     <!-- Do not show in UI -->
+        'SKIP_SAVE',                  <!-- Do not save to .blend file -->
+        'ANIMATABLE',                 <!-- Can be keyframed -->
+        'LIBRARY_EDITABLE',           <!-- Can be edited on linked library data -->
+    },
+    subtype='NONE',                   <!-- UI behavior -->
+        <!-- Possible subtypes:
+            'NONE' -> normal text field
+            'FILE_PATH' -> file selector
+            'DIR_PATH' -> directory selector
+            'PASSWORD' -> hidden text field
+            'COLOR' -> string interpreted as color
+            'EMAIL' -> email input
+        -->
+    update=None,                      <!-- Function called when value changes -->
+    get=None,                         <!-- Custom getter function -->
+    set=None                          <!-- Custom setter function -->
+)
+</code>
+</pre>
 
 # Integer Property<br>
 <code>my_int: bpy.props.IntProperty(</code><br>
