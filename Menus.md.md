@@ -1,5 +1,7 @@
 # Menus<br>
 
+Any universalElement can be swapped for anything in the comment attached, eg universalElement.label can be used in a row.label, layout.label, box.label
+
 ## Typicals
 
  -------------------------------
