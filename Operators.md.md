@@ -27,14 +27,14 @@ bpy.ops.mesh.primitive_uv_sphere_add() #Add a UV sphere
 bpy.ops.mesh.primitive_cylinder_add() #Add a cylinder
 bpy.ops.mesh.primitive_plane_add() #Add a plane
 bpy.ops.mesh.primitive_cone_add() #Add a cone
-
+```
  -------------------------------
  Mesh Editing
  -------------------------------
 ```python
 bpy.ops.mesh.subdivide(number_cuts=1) #Subdivide selected faces
 bpy.ops.mesh.extrude_region_move() #Extrude selected geometry
-
+```
  -------------------------------
  Transforms
  -------------------------------
@@ -42,14 +42,14 @@ bpy.ops.mesh.extrude_region_move() #Extrude selected geometry
 bpy.ops.transform.translate(value=(1,0,0)) #Translate object
 bpy.ops.transform.rotate(value=1.5708, orient_axis='Z') #Rotate object
 bpy.ops.transform.resize(value=(2,2,2)) #Scale object
-
+```
  -------------------------------
  View / Camera
  -------------------------------
 ```python
 bpy.ops.view3d.camera_to_view_selected() #Align camera to selected
 bpy.ops.view3d.view_all(center=True) #Frame all objects
-
+```
  -------------------------------
  Parenting / Constriaints
  -------------------------------
