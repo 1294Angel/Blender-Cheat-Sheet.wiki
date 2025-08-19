@@ -50,8 +50,9 @@ layout.column()                           # Create vertical column
 layout.box()                              # Create boxed section
 ```
  -------------------------------
-# UILayout options
+ UILayout options
  -------------------------------
+```python
 row = layout.row()
 row.alignment = 'EXPAND'                  # Options: 'LEFT', 'CENTER', 'RIGHT', 'EXPAND'
 row.enabled = False                        # Enable/disable row
