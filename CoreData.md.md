@@ -1,66 +1,27 @@
-# 🔑 Core Data Access (`bpy.data` & `bpy.context`)
-
-Access objects, datablocks, and scene data in Blender.
-
-```python
-bpy.data.objects                     # Access objects by name or type
-bpy.data.meshes, bpy.data.armatures  # Get datablocks
-bpy.context.object                    # The active object
-bpy.context.selected_objects          # All selected objects
-bpy.context.scene                     # Current scene
-
----
-
-### 3️⃣ `Operators.md` — Operators
-```markdown
-# ⚡ Operators (`bpy.ops`)
-
-Common operations in Blender:
-
-```python
-bpy.ops.object.mode_set(mode='EDIT')      # Switch modes
-bpy.ops.object.select_all(action='SELECT')/ 'DESELECT'
-bpy.ops.object.duplicate()                # Duplicate objects
-bpy.ops.object.delete()                   # Delete selected objects
-bpy.ops.mesh.primitive_cube_add()         # Add geometry
-bpy.ops.transform.translate()/rotate()/resize()   # Transform objects
-
-
----
-
-### 4️⃣ `Properties.md` — Properties & Attributes
-```markdown
-# 🛠 Properties & Attributes
-
-Access transform, mesh, and rigging properties (Where obj = objectdata - eg: obj = bpy.data.objects['Cube'] ):
-
-```python
-obj.location, obj.rotation_euler, obj.scale  # Transform properties
-obj.data                                    # Underlying data (mesh/armature)
-obj.modifiers                               # Add/remove modifiers
-obj.constraints                             # Add/remove constraints
-mesh.vertices, mesh.edges, mesh.polygons   # Mesh data access
-bone.matrix / pose_bone.constraints        # Armature & rigging details
-
-
----
-
-### 7️⃣ `TextUI.md` — Text / UI
-```markdown
-# 📑 Text & UI
-
-## Text Datablocks
-```python
-bpy.data.texts.new("Notes")       # Create new text block
-text.write("Hello Blender!")      # Write content
-text.clear()                       # Clear all content
-text.as_string()                   # Get content as string
-bpy.data.texts                     # Access all text datablocks
-t.name                             # Name of a text datablock
-
-```markdown
-## Operator Feedback
-```python
-self.report({'INFO'}, "Done!")       # Info message
-self.report({'WARNING'}, "Careful!") # Warning
-self.report({'ERROR'}, "Something failed")  # Error
+bpy.data.objects           # Access all objects in the current Blender file.
+bpy.data.meshes            # Access all mesh data-blocks.
+bpy.data.materials         # Access all materials.
+bpy.data.textures          # Access all textures.
+bpy.data.images            # Access all images loaded in Blender.
+bpy.data.scenes            # Access all scenes.
+bpy.data.cameras           # Access all camera objects.
+bpy.data.lights            # Access all light objects.
+bpy.data.actions           # Access all animation actions.
+bpy.data.node_groups       # Access all node groups (shader, geometry, etc.).
+bpy.data.armatures         # Access all armatures (skeletons).
+bpy.data.curves            # Access all curve objects.
+bpy.data.worlds            # Access world/environment settings.
+bpy.data.grease_pencils    # Access all Grease Pencil objects.
+bpy.data.collections       # Access all collections (groups of objects).
+bpy.data.screens           # Access screen layouts.
+bpy.data.preferences       # Access user preferences (e.g., add-ons, input).
+bpy.data.window_managers   # Access window managers.
+bpy.data.particles         # Access particle systems.
+bpy.data.node_groups       # Duplicate of above; access node groups.
+bpy.data.texts             # Access text data-blocks (scripts, notes).
+bpy.data.sounds            # Access audio files loaded in Blender.
+bpy.data.movieclips        # Access movie clip data (for tracking/compositing).
+bpy.data.metaballs         # Access metaball objects.
+bpy.data.lattices          # Access lattice objects (for deformers).
+bpy.data.fonts             # Access fonts.
+bpy.data.brushes           # Access brushes (sculpt/paint/etc.).
