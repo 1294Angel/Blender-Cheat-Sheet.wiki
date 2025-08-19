@@ -32,7 +32,7 @@ bpy.ops.transform.translate()/rotate()/resize()   # Transform objects
 ```markdown
 # 🛠 Properties & Attributes
 
-Access transform, mesh, and rigging properties:
+Access transform, mesh, and rigging properties (Where obj = objectdata - eg: obj = bpy.data.objects['Cube'] ):
 
 ```python
 obj.location, obj.rotation_euler, obj.scale  # Transform properties
