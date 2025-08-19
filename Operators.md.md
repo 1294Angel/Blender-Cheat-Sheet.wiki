@@ -1,39 +1,32 @@
-<b>⚡ Operators (<code>bpy.ops</code>)</b><br>
-<i>Common operations in Blender:</i><br><br>
+# Animation<br>
+<code>bpy.ops.anim.keyframe_insert(type='Location')</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Insert keyframe for location</i><br>
+<code>bpy.ops.anim.keyframe_insert(type='Rotation')</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Insert keyframe for rotation</i><br>
+<code>bpy.ops.anim.keyframe_insert(type='Scaling')</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Insert keyframe for scale</i><br>
+<code>bpy.ops.anim.keyframe_delete()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Delete selected keyframes</i><br>
+<code>bpy.ops.anim.channels_select_all(action='SELECT')</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Select all F-Curves</i><br>
+<code>bpy.ops.anim.channels_select_all(action='DESELECT')</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Deselect all F-Curves</i><br><br>
 
-<b>Object Mode</b><br>
-<code>bpy.ops.object.mode_set(mode='EDIT')</code> &nbsp;# Switch object mode (OBJECT, EDIT, POSE, etc.)<br>
-<code>bpy.ops.object.select_all(action='SELECT')</code> &nbsp;# Select all objects<br>
-<code>bpy.ops.object.select_all(action='DESELECT')</code> &nbsp;# Deselect all objects<br>
-<code>bpy.ops.object.duplicate()</code> &nbsp;# Duplicate selected objects<br>
-<code>bpy.ops.object.delete()</code> &nbsp;# Delete selected objects<br>
-<code>bpy.ops.object.join()</code> &nbsp;# Join selected objects into one<br>
-<code>bpy.ops.object.origin_set(type='ORIGIN_CENTER_OF_MASS')</code> &nbsp;# Set origin of object<br>
-<code>bpy.ops.object.shade_smooth()</code> &nbsp;# Smooth shading<br>
-<code>bpy.ops.object.shade_flat()</code> &nbsp;# Flat shading<br>
-<code>bpy.ops.object.convert(target='MESH')</code> &nbsp;# Convert object type<br>
+# Scene Operations<br>
+<code>bpy.ops.scene.new(type='NEW')</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create a new scene</i><br>
+<code>bpy.ops.scene.delete()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Delete current scene</i><br>
+<code>bpy.ops.scene.collection_instance_add()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add collection instance to scene</i><br>
+<code>bpy.ops.scene.frame_jump(end=False)</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Jump to start or end frame</i><br><br>
 
-<b>Mesh Primitives</b><br>
-<code>bpy.ops.mesh.primitive_cube_add()</code> &nbsp;# Add a cube<br>
-<code>bpy.ops.mesh.primitive_uv_sphere_add()</code> &nbsp;# Add a UV sphere<br>
-<code>bpy.ops.mesh.primitive_cylinder_add()</code> &nbsp;# Add a cylinder<br>
-<code>bpy.ops.mesh.primitive_plane_add()</code> &nbsp;# Add a plane<br>
-<code>bpy.ops.mesh.primitive_cone_add()</code> &nbsp;# Add a cone<br>
+# File Operations<br>
+<code>bpy.ops.wm.save_mainfile()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Save current blend file</i><br>
+<code>bpy.ops.wm.save_as_mainfile(filepath="path.blend")</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Save as new file</i><br>
+<code>bpy.ops.wm.open_mainfile(filepath="path.blend")</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Open blend file</i><br>
+<code>bpy.ops.wm.read_factory_settings()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Reset Blender to factory settings</i><br>
+<code>bpy.ops.wm.quit_blender()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Quit Blender</i><br><br>
 
-<b>Mesh Editing</b><br>
-<code>bpy.ops.mesh.subdivide(number_cuts=1)</code> &nbsp;# Subdivide selected faces<br>
-<code>bpy.ops.mesh.extrude_region_move()</code> &nbsp;# Extrude selected geometry<br>
+# Undo / Redo<br>
+<code>bpy.ops.ed.undo()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Undo last operation</i><br>
+<code>bpy.ops.ed.redo()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Redo last undone operation</i><br><br>
 
-<b>Transforms</b><br>
-<code>bpy.ops.transform.translate(value=(1,0,0))</code> &nbsp;# Translate object<br>
-<code>bpy.ops.transform.rotate(value=1.5708, orient_axis='Z')</code> &nbsp;# Rotate object<br>
-<code>bpy.ops.transform.resize(value=(2,2,2))</code> &nbsp;# Scale object<br>
+# Operator Search / Execution<br>
+<code>bpy.ops.wm.call_menu(name="TOPBAR_MT_file")</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Call a menu by name</i><br>
+<code>bpy.ops.wm.operator_search()</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Open operator search dialog</i><br><br>
 
-<b>View / Camera</b><br>
-<code>bpy.ops.view3d.camera_to_view_selected()</code> &nbsp;# Align camera to selected<br>
-<code>bpy.ops.view3d.view_all(center=True)</code> &nbsp;# Frame all objects<br>
-
-<b>Parenting & Constraints</b><br>
-<code>bpy.ops.object.parent_set(type='OBJECT', keep_transform=True)</code> &nbsp;# Parent objects<br>
-<code>bpy.ops.object.track_set(type='TRACKTO')</code> &nbsp;# Track object to another<br>
-<code>bpy.ops.object.constraint_add(type='FOLLOW_PATH')</code> &nbsp;# Add a follow path constraint<br>
+# Console / System Output<br>
+<code>print("Hello Blender")</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Standard Python print</i><br>
+<code>bpy.ops.wm.console_write(text="Hello\n")</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Write to Blender console</i><br>
