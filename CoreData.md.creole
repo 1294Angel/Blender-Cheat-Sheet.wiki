@@ -6,7 +6,7 @@ bpy.data.objects
 # Access meshes in the file
 bpy.data.meshes
 # Returns a collection of all mesh datablocks
-mesh = bpy.data.meshes["CubeMesh"]
+# mesh = bpy.data.meshes["CubeMesh"]
 
 # Access armatures
 bpy.data.armatures
