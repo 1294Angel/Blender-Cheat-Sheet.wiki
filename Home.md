@@ -8,7 +8,7 @@ It's designed for fast lookup, especially when scripting in Blender or creating 
 ---
 
 ## Contents
-1. [Get Data](Gather Data.md)
+1. [Get Data](GatherData.md)
 2. [Operators](Operators.md)
 3. [Properties & Attributes](Properties.md)
 4. [Materials & Shading](Materials.md)
