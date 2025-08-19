@@ -2,7 +2,7 @@
 
 Any universalElement can be swapped for anything in the comment attached, eg universalElement.label can be used in a row.label, layout.label, box.label
 
-## Typicals
+# Typicals
 
  -------------------------------
  Label
@@ -130,7 +130,7 @@ universalElement.separator( # Insert a blank space between UI elements; # Can be
 )
 ```
 
-## Templates
+# Templates
  -------------------------------
  Template List
  -------------------------------
@@ -201,7 +201,7 @@ layout.template_ID( # Display and edit a linked data-block
 )
 ```
 
-## Pie Menus
+# Pie Menus
 
  -------------------------------
  Pie Menu
