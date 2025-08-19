@@ -1,12 +1,12 @@
 # Access all objects in the Blender file
 bpy.data.objects
-> # Returns a collection of all objects. You can access by name:
-> # obj = bpy.data.objects["Cube"]
+# Returns a collection of all objects. You can access by name:
+# obj = bpy.data.objects["Cube"]
 
 # Access meshes in the file
 bpy.data.meshes
-> # Returns a collection of all mesh datablocks
-> # mesh = bpy.data.meshes["CubeMesh"]
+# Returns a collection of all mesh datablocks
+mesh = bpy.data.meshes["CubeMesh"]
 
 # Access armatures
 bpy.data.armatures
