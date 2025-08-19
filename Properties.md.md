@@ -21,15 +21,11 @@ my_string: bpy.props.StringProperty(
     # -------------------------------
     # Options
     # -------------------------------
-    # HIDDEN           -> Do not show in UI
-    # SKIP_SAVE        -> Do not save to .blend file
-    # ANIMATABLE       -> Can be keyframed
-    # LIBRARY_EDITABLE -> Can be edited on linked library data
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -94,15 +90,11 @@ my_int: bpy.props.IntProperty(
     # -------------------------------
     # Options
     # -------------------------------
-    # HIDDEN           -> Do not show in UI
-    # SKIP_SAVE        -> Do not save to .blend file
-    # ANIMATABLE       -> Can be keyframed
-    # LIBRARY_EDITABLE -> Can be edited on linked library data
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -154,15 +146,11 @@ my_float: bpy.props.FloatProperty(
     # -------------------------------
     # Options
     # -------------------------------
-    # HIDDEN           -> Do not show in UI
-    # SKIP_SAVE        -> Do not save to .blend file
-    # ANIMATABLE       -> Can be keyframed
-    # LIBRARY_EDITABLE -> Editable on linked library data
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -194,15 +182,11 @@ my_bool: bpy.props.BoolProperty(
     # -------------------------------
     # Options
     # -------------------------------
-    # HIDDEN           -> Do not show in UI
-    # SKIP_SAVE        -> Do not save to .blend file
-    # ANIMATABLE       -> Can be keyframed
-    # LIBRARY_EDITABLE -> Editable on linked library data
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -245,10 +229,10 @@ my_enum: bpy.props.EnumProperty(
     # Options
     # -------------------------------
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -282,9 +266,9 @@ my_pointer: bpy.props.PointerProperty(
     # Options
     # -------------------------------
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -317,9 +301,9 @@ my_collection: bpy.props.CollectionProperty(
     # Options
     # -------------------------------
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -370,10 +354,10 @@ my_float_vector: bpy.props.FloatVectorProperty(
     # Options
     # -------------------------------
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
@@ -421,10 +405,10 @@ my_int_vector: bpy.props.IntVectorProperty(
     # Options
     # -------------------------------
     options={
-        'HIDDEN',
-        'SKIP_SAVE',
-        'ANIMATABLE',
-        'LIBRARY_EDITABLE',
+        'HIDDEN', # Do not show in UI
+        'SKIP_SAVE', # Do not save to .blend file
+        'ANIMATABLE', # Can be keyframed
+        'LIBRARY_EDITABLE', # Can be edited on linked library data
     },
 
     # -------------------------------
