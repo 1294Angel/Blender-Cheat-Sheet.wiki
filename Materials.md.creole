@@ -1,0 +1,78 @@
+import bpy
+
+# Access all materials in the file
+bpy.data.materials
+# Returns a collection of all materials
+# mat = bpy.data.materials["MaterialName"]
+
+# Create a new material
+mat = bpy.data.materials.new(name="NewMaterial")
+# name: Name of the material
+# Returns the new material datablock
+
+# Assign material to object
+obj = bpy.context.object
+if len(obj.data.materials) == 0:
+    obj.data.materials.append(mat)
+else:
+    obj.data.materials[0] = mat
+
+# Enable use of nodes
+mat.use_nodes = True
+# Switches the material to use the node-based system
+
+# Access material node tree
+nodes = mat.node_tree.nodes
+# nodes is a collection of all nodes in the material
+
+# Add a Principled BSDF node
+bsdf = nodes.new(type='ShaderNodeBsdfPrincipled')
+# type: Node type string, e.g., 'ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial'
+
+# Set Principled BSDF properties
+bsdf.inputs['Base Color'].default_value = (1.0, 0.0, 0.0, 1.0)
+# RGBA color tuple
+bsdf.inputs['Roughness'].default_value = 0.5
+# Float between 0.0 and 1.0
+
+# Add Material Output node
+output = nodes.new(type='ShaderNodeOutputMaterial')
+output.location = (400, 0)
+# location: (x, y) position in node editor
+
+# Connect nodes
+links = mat.node_tree.links
+links.new(bsdf.outputs['BSDF'], output.inputs['Surface'])
+# Connect BSDF output to Surface input of Output node
+
+# Example: Add Image Texture node
+tex_image = nodes.new(type='ShaderNodeTexImage')
+tex_image.image = bpy.data.images['Texture']
+# Assigns an existing image from bpy.data.images
+
+# Set node location
+tex_image.location = (-400, 0)
+
+# Connect image color to base color of BSDF
+links.new(tex_image.outputs['Color'], bsdf.inputs['Base Color'])
+
+# Material settings
+mat.blend_method = 'OPAQUE'
+# Options: 'OPAQUE', 'CLIP', 'HASHED', 'BLEND'
+mat.shadow_method = 'OPAQUE'
+# Options: 'OPAQUE', 'CLIP', 'HASHED'
+mat.use_backface_culling = True
+# True/False: Culls backfaces in render
+
+# Assign material to specific slot
+if len(obj.data.materials) < 1:
+    obj.data.materials.append(mat)
+else:
+    obj.data.materials[0] = mat
+
+# Remove a material
+obj.data.materials.pop(index=0)
+
+# Node tree traversal example
+for node in mat.node_tree.nodes:
+    print(node.name, node.type)
