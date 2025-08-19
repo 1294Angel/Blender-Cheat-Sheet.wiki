@@ -1,10 +1,8 @@
 -------------------------------
  Operators (bpy.ops)
 -------------------------------
-```python
+Common operations in Blender
 
-# Common operations in Blender
-```
 -------------------------------
  Object Mode
 -------------------------------
