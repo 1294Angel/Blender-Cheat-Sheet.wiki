@@ -1,26 +1,44 @@
-<b>Materials & Shading (bpy.data.materials & bpy.data.textures)</b><br>
-<i style="font-size: smaller;">Access and create materials, textures, and images for Blender objects.</i><br><br>
 
-# Materials<br>
-bpy.data.materials &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Access all materials in the file</i><br>
-bpy.data.materials.new(name) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create a new material with the given name</i><br><br>
+```
+ -------------------------------
+ Materials
+ -------------------------------
+```python
+bpy.data.materials                          # Access all materials in the file
+bpy.data.materials.new(name)                 # Create a new material with the given name
 
-# Material assignment<br>
-obj.data.materials.append(mat) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Assign a material to an object</i><br>
-obj.data.materials[0] &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Access the first material slot of an object</i><br><br>
+```
+ -------------------------------
+ Material assignment
+ -------------------------------
+```python
+obj.data.materials.append(mat)               # Assign a material to an object
+obj.data.materials[0]                        # Access the first material slot of an object
 
-# Textures<br>
-bpy.data.textures &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Access all textures</i><br>
-bpy.data.textures.new(name, type='IMAGE') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create a new texture of specified type</i><br><br>
+```
+ -------------------------------
+ Textures
+ -------------------------------
+```python
+bpy.data.textures                            # Access all textures
+bpy.data.textures.new(name, type='IMAGE')    # Create a new texture of specified type
 
-# Images<br>
-bpy.data.images &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Access all images</i><br>
-bpy.data.images.load(filepath) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Load an image from disk</i><br>
-bpy.data.images.new(name, width, height) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create a new blank image</i><br><br>
+```
+ -------------------------------
+ Images
+ -------------------------------
+```python
+bpy.data.images                              # Access all images
+bpy.data.images.load(filepath)               # Load an image from disk
+bpy.data.images.new(name, width, height)    # Create a new blank image
 
-# Example usage<br>
-mat = bpy.data.materials.new("MyMaterial")<br>
-obj.data.materials.append(mat)<br>
-img = bpy.data.images.load("/path/to/image.png")<br>
-tex = bpy.data.textures.new("MyTexture", type='IMAGE')<br>
-tex.image = img<br>
+```
+ -------------------------------
+ Example usage
+ -------------------------------
+```python
+mat = bpy.data.materials.new("MyMaterial")
+obj.data.materials.append(mat)
+img = bpy.data.images.load("/path/to/image.png")
+tex = bpy.data.textures.new("MyTexture", type='IMAGE')
+tex.image = img
