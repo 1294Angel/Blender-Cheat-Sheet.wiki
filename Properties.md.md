@@ -1,30 +1,69 @@
-<b>Properties & Attributes (bpy.props)</b><br>
-<i style="font-size: smaller;">Define custom properties for Blender objects, scenes, and operators.</i><br><br>
+# Properties<br>
 
-# Basic property types<br>
-bpy.props.BoolProperty(name="", default=False, description="") &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Boolean property (True/False)</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;name &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">The display name of the property</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;default &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Default value (True/False)</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;description &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Tooltip description</i><br><br>
+# String Property<br>
+<code>my_string: bpy.props.StringProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My String",</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Display name</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="A string property example",</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Tooltip</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>default="Default Text",</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Default value</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>maxlen=1024,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Maximum string length</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Callback when value changes</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>get=None, set=None,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Optional get/set callbacks</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>options={'ANIMATABLE'}</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Property options</i><br>
+<code>)</code><br><br>
 
-bpy.props.IntProperty(name="", default=0, min=0, max=100, description="") &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Integer property</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;min &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Minimum allowed value</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;max &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Maximum allowed value</i><br><br>
+# Integer Property<br>
+<code>my_int: bpy.props.IntProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My Int",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="An integer property example",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>default=10, min=0, max=100, soft_min=0, soft_max=50,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Value bounds</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>step=1, subtype='NONE',</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Step for UI / subtype (PIXEL, ANGLE, etc.)</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None, get=None, set=None, options={'ANIMATABLE'}</code><br>
+<code>)</code><br><br>
 
-bpy.props.FloatProperty(name="", default=0.0, min=0.0, max=100.0, description="") &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Floating-point property</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;min &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Minimum allowed value</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;max &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Maximum allowed value</i><br><br>
+# Float Property<br>
+<code>my_float: bpy.props.FloatProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My Float",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="A float property example",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>default=0.5, min=0.0, max=1.0, soft_min=0.0, soft_max=1.0,</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>step=1, precision=3, subtype='NONE',</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">UI step, decimal precision, subtype</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None, get=None, set=None, options={'ANIMATABLE'}</code><br>
+<code>)</code><br><br>
 
-bpy.props.StringProperty(name="", default="", description="", maxlen=1024) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">String property</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;maxlen &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Maximum string length</i><br><br>
+# Boolean Property<br>
+<code>my_bool: bpy.props.BoolProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My Bool",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="A boolean property example",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>default=False,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Default True/False</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None, get=None, set=None, options={'ANIMATABLE'}</code><br>
+<code>)</code><br><br>
 
-bpy.props.EnumProperty(items=[], name="", description="") &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Dropdown selection property</i><br>
-&nbsp;&nbsp;&nbsp;&nbsp;items &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">List of tuples: (identifier, name, description)</i><br><br>
+# Enum Property<br>
+<code>my_enum: bpy.props.EnumProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My Enum",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="An enum property example",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>items=[</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>('OPT1', "Option 1", "Tooltip 1"),</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>('OPT2', "Option 2", "Tooltip 2"),</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>],</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>default='OPT1',</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None, get=None, set=None, options={'ANIMATABLE'}</code><br>
+<code>)</code><br><br>
 
-# Example usage<br>
-class MySettings(bpy.types.PropertyGroup):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;my_bool: bpy.props.BoolProperty(name="Enable Feature", default=True)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;my_int: bpy.props.IntProperty(name="Count", default=5, min=0, max=20)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;my_float: bpy.props.FloatProperty(name="Scale", default=1.0, min=0.0, max=10.0)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;my_string: bpy.props.StringProperty(name="Label", default="Hello")<br>
-&nbsp;&nbsp;&nbsp;&nbsp;my_enum: bpy.props.EnumProperty(items=[('OPT1', 'Option 1', ''), ('OPT2', 'Option 2', '')], name="Options")<br>
+# Pointer Property<br>
+<code>my_pointer: bpy.props.PointerProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My Pointer",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="A pointer property example",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>type=bpy.types.Object,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Target Blender type</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>poll=None, update=None, get=None, set=None, options={'ANIMATABLE'}</code><br>
+<code>)</code><br><br>
+
+# Collection Property<br>
+<code>my_collection: bpy.props.CollectionProperty(</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>name="My Collection",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>description="A collection property example",</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>type=bpy.types.MyCustomType,</code> &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Item type for collection</i><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>update=None, get=None, set=None, options={'ANIMATABLE'}</code><br>
+<code>)</code><br><br>
+
+
+
