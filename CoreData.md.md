@@ -1,56 +1,39 @@
-<b>Core Data Access (bpy.data & bpy.context)</b><br>
-<i style="font-size: smaller;">Access objects, datablocks, and scene data in Blender.</i><br><br>
+<b>⚡ Operators (bpy.ops)</b><br>
+<i style="font-size: smaller;">Common operations in Blender.</i><br><br>
 
-# Objects<br>
-bpy.data.objects &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All objects in the file</i><br>
-bpy.data.objects.new(name, object_data=None) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new object</i><br>
-bpy.data.objects.remove(obj) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Remove object</i><br><br>
+# Object Mode<br>
+bpy.ops.object.mode_set(mode='EDIT') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Switch object mode (OBJECT, EDIT, POSE, etc.)</i><br>
+bpy.ops.object.select_all(action='SELECT') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Select all objects</i><br>
+bpy.ops.object.select_all(action='DESELECT') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Deselect all objects</i><br>
+bpy.ops.object.duplicate() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Duplicate selected objects</i><br>
+bpy.ops.object.delete() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Delete selected objects</i><br>
+bpy.ops.object.join() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Join selected objects into one</i><br>
+bpy.ops.object.origin_set(type='ORIGIN_CENTER_OF_MASS') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Set origin of object</i><br>
+bpy.ops.object.shade_smooth() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Smooth shading</i><br>
+bpy.ops.object.shade_flat() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Flat shading</i><br>
+bpy.ops.object.convert(target='MESH') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Convert object type</i><br><br>
 
-# Meshes & Armatures<br>
-bpy.data.meshes &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All mesh datablocks</i><br>
-bpy.data.meshes.new(name) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new mesh</i><br>
-bpy.data.armatures &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All armature datablocks</i><br>
-bpy.data.armatures.new(name) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new armature</i><br><br>
+# Mesh Primitives<br>
+bpy.ops.mesh.primitive_cube_add() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add a cube</i><br>
+bpy.ops.mesh.primitive_uv_sphere_add() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add a UV sphere</i><br>
+bpy.ops.mesh.primitive_cylinder_add() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add a cylinder</i><br>
+bpy.ops.mesh.primitive_plane_add() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add a plane</i><br>
+bpy.ops.mesh.primitive_cone_add() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add a cone</i><br><br>
 
-# Materials<br>
-bpy.data.materials &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All materials</i><br>
-bpy.data.materials.new(name) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new material</i><br><br>
+# Mesh Editing<br>
+bpy.ops.mesh.subdivide(number_cuts=1) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Subdivide selected faces</i><br>
+bpy.ops.mesh.extrude_region_move() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Extrude selected geometry</i><br><br>
 
-# Textures & Images<br>
-bpy.data.textures &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All textures</i><br>
-bpy.data.images &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All images</i><br>
-bpy.data.images.load(filepath) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Load image from disk</i><br>
-bpy.data.images.new(name, width, height) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new image</i><br><br>
+# Transforms<br>
+bpy.ops.transform.translate(value=(1,0,0)) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Translate object</i><br>
+bpy.ops.transform.rotate(value=1.5708, orient_axis='Z') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Rotate object</i><br>
+bpy.ops.transform.resize(value=(2,2,2)) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Scale object</i><br><br>
 
-# Scenes<br>
-bpy.data.scenes &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All scenes</i><br>
-bpy.data.scenes.new(name) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new scene</i><br>
-bpy.data.scenes.remove(scene) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Remove a scene</i><br><br>
+# View / Camera<br>
+bpy.ops.view3d.camera_to_view_selected() &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Align camera to selected</i><br>
+bpy.ops.view3d.view_all(center=True) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Frame all objects</i><br><br>
 
-# Cameras & Lights<br>
-bpy.data.cameras &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All cameras</i><br>
-bpy.data.lights &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All lights</i><br><br>
-
-# Collections<br>
-bpy.data.collections &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">All collections</i><br>
-bpy.data.collections.new(name) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Create new collection</i><br><br>
-
-# Current context<br>
-bpy.context.object &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Active object</i><br>
-bpy.context.selected_objects &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Selected objects</i><br>
-bpy.context.scene &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Current scene</i><br>
-bpy.context.collection &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Active collection</i><br>
-bpy.context.view_layer &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Active view layer</i><br>
-bpy.context.mode &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Current mode ('OBJECT', 'EDIT', etc.)</i><br>
-bpy.context.space_data &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Contextual space info (e.g., 3D view)</i><br>
-bpy.context.area &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Current area (info, 3D view, etc.)</i><br>
-bpy.context.region &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Region of current area</i><br>
-bpy.context.region_data &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Region-specific data (like 3D view camera)</i><br>
-bpy.context.window &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Current window</i><br>
-bpy.context.window_manager &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Window manager</i><br><br>
-
-# Example usage<br>
-for obj in bpy.data.objects:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;print(obj.name, obj.type)<br>
-for img in bpy.data.images:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;print(img.name, img.size)<br>
+# Parenting & Constraints<br>
+bpy.ops.object.parent_set(type='OBJECT', keep_transform=True) &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Parent objects</i><br>
+bpy.ops.object.track_set(type='TRACKTO') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Track object to another</i><br>
+bpy.ops.object.constraint_add(type='FOLLOW_PATH') &nbsp;&nbsp;&nbsp;<i style="font-size: smaller;">Add a follow path constraint</i><br>
