@@ -8,7 +8,6 @@ Common operations in Blender
  Object Data
 -------------------------------
 ```python
-# Objects
 bpy.data.objects # Access all objects in the current Blender file
     obj.name # String name of the object
     obj.type # Type of object ('MESH', 'LIGHT', 'CAMERA', etc.)
@@ -216,10 +215,10 @@ bpy.data.particles # Access particle systems
         ps.use_rotations # Whether particles have rotation
         ps.size # Particle size
 
-
+```
 # Materials and Textures
 
-```
+
 
 -------------------------------
  Material Data
@@ -280,11 +279,11 @@ bpy.data.node_groups # Access all node groups (shader, geometry, etc.)
         node.outputs # Output sockets
     ng.inputs # Group inputs
     ng.outputs # Group outputs
-
+```
 
 # Animation
 
-```
+
 
 -------------------------------
  Actions Data
@@ -302,11 +301,10 @@ bpy.data.actions # Access all animation actions
             kf.interpolation # Interpolation type ('LINEAR', 'BEZIER', etc.)
         fcurve.extrapolation # Extrapolation type
         fcurve.mute # Whether fcurve is muted
-
+```
 
 # Scenes and Environment
 
-```
 
 -------------------------------
  SceneData
@@ -355,7 +353,6 @@ bpy.data.collections # Access all collections (groups of objects)
 
 # UI and Preferences
 
-```
 
 -------------------------------
  Screen Data
@@ -392,10 +389,8 @@ bpy.data.preferences # Access user preferences (add-ons, input, etc.)
     prefs.inputs # Input preferences
     prefs.system # System preferences
 
-
-# Media
-
 ```
+# Media
 
 -------------------------------
  SoundData
