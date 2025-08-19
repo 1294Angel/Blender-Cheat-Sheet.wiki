@@ -1,5 +1,4 @@
-# Operators (bpy.ops) <br>
-
+# Properties<br>
 
 -------------------------------
  Operators
