@@ -58,4 +58,9 @@ text.as_string()                   # Get content as string
 bpy.data.texts                     # Access all text datablocks
 t.name                             # Name of a text datablock
 
-
+```markdown
+## Operator Feedback
+```python
+self.report({'INFO'}, "Done!")       # Info message
+self.report({'WARNING'}, "Careful!") # Warning
+self.report({'ERROR'}, "Something failed")  # Error
