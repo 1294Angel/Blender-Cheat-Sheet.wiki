@@ -3,9 +3,6 @@
 -------------------------------
  error Markers
  -------------------------------
-
-<html><body>
-<!--StartFragment--><html><head></head><body>
 Report Type | When to Use
 -- | --
 {'INFO'} | Normal completion messages. "Operation successful", "Export complete".
@@ -14,7 +11,3 @@ Report Type | When to Use
 {'DEBUG'} | For internal debugging info (only shown if Blender is started with --debug).
 {'OPERATOR'} | Rarely used — indicates operator-related info (Blender itself uses this).
 {'PROPERTY'} | Rarely used — property validation errors.
-
-</body></html><!--EndFragment-->
-</body>
-</html>
