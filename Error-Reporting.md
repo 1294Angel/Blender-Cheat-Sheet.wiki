@@ -1,8 +1,5 @@
 # Error Reporting<br>
 
--------------------------------
- error Markers
- -------------------------------
 Report Type | When to Use
 -- | --
 {'INFO'} | Normal completion messages. "Operation successful", "Export complete".
