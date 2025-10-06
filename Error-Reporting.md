@@ -1,7 +1,8 @@
 # Error Reporting<br>
 
+```python
 self.report({'INSERT TYPE'}, f"INSERT ERROR MESSAGE")
-
+```
 Report Type | When to Use
 -- | --
 {'INFO'} | Normal completion messages. "Operation successful", "Export complete".
