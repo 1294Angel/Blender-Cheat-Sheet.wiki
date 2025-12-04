@@ -8,6 +8,19 @@ Common operations in Blender
  Object Data
 -------------------------------
 ```python
+
+1. Get the active (selected) object
+obj = bpy.context.active_object
+
+2. Get all selected objects
+objs = bpy.context.selected_objects
+
+3. Get selected objects in the active view layer (safer in some cases)
+objs = bpy.context.view_layer.objects.selected
+
+4. Get selected object names
+names = [o.name for o in bpy.context.selected_objects]
+
 bpy.data.objects # Access all objects in the current Blender file
     obj.name # String name of the object
     obj.type # Type of object ('MESH', 'LIGHT', 'CAMERA', etc.)
